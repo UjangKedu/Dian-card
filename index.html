@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24131f">
+<title>For Dian — 2026</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #24131f;
+  --pink: #efaac0;
+  --light: #ffdce7;
+  --paper: #fff0f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: #fff5f7;
+  background:
+    radial-gradient(ellipse at 10% 15%, #a34c7066, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, #713d6255, transparent 40%),
+    var(--bg);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+.wrap {
+  width: min(100% - 34px, 760px);
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d9b9c8;
+  text-transform: uppercase;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--light);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font: 500 clamp(55px, 13vw, 100px)/1
+       "Playfair Display", serif;
+  margin: 25px 0;
+}
+
+.hero h1 em {
+  display: block;
+  color: var(--pink);
+}
+
+.hero p {
+  max-width: 300px;
+  color: #d6bdca;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 30px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--pink);
+}
+
+.section {
+  padding: 65px 0;
+}
+
+.section-title {
+  color: var(--pink);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+/* SCRAPBOOK */
+
+.memory-stage {
+  position: relative;
+  min-height: 550px;
+  background: linear-gradient(145deg, #543044, #241923);
+  border: 1px solid #ffffff22;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.memory-stage::before {
+  content: "little memories ♡";
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  font: italic 14px "Playfair Display";
+  color: #f5d3df;
+}
+
+.photo {
+  position: absolute;
+  padding: 9px 9px 32px;
+  background: #fff0f3;
+  box-shadow: 0 15px 40px #0008;
+  cursor: pointer;
+  transition: .4s ease;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.photo span {
+  position: absolute;
+  bottom: 9px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #754a5c;
+  font: italic 11px "Playfair Display";
+}
+
+.photo.one {
+  width: 47%;
+  height: 290px;
+  left: 7%;
+  top: 65px;
+  transform: rotate(-8deg);
+  z-index: 2;
+}
+
+.photo.two {
+  width: 45%;
+  height: 275px;
+  right: 6%;
+  top: 180px;
+  transform: rotate(8deg);
+  z-index: 3;
+}
+
+.photo.three {
+  width: 43%;
+  height: 230px;
+  left: 28%;
+  bottom: 25px;
+  transform: rotate(-2deg);
+  z-index: 4;
+}
+
+.photo:hover {
+  transform: rotate(0) translateY(-8px);
+  z-index: 10;
+}
+
+.tap-note {
+  text-align: center;
+  color: #d7b8c8;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+}
+
+/* LETTER */
+
+.letter-card {
+  position: relative;
+  background: var(--paper);
+  color: #4a2938;
+  padding: clamp(28px, 7vw, 55px);
+  border-radius: 5px;
+  box-shadow: 0 25px 70px #0006;
+}
+
+.letter-card::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #d68aa455;
+  pointer-events: none;
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  color: #a85b78;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.letter-card h2 {
+  font: 500 clamp(34px, 8vw, 52px)
+       "Playfair Display", serif;
+  color: #713c55;
+  margin: 35px 0;
+}
+
+.message {
+  font-size: 15px;
+  line-height: 2;
+}
+
+.message p {
+  margin-bottom: 20px;
+}
+
+.message .lead {
+  font: italic 22px "Playfair Display";
+  color: #a64f73;
+}
+
+.signature {
+  font: italic 25px "Playfair Display";
+  color: #ad5b7b;
+  margin-top: 35px;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 7, 13, .96);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: flex;
+  animation: fade .25s ease;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 5px solid #fff0f3;
+  border-radius: 4px;
+  animation: zoom .3s ease;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #ffffff55;
+  background: #3a2534;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes zoom {
+  from { transform: scale(.9); }
+  to { transform: scale(1); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  text-align: center;
+  padding: 75px 0;
+}
+
+.footer h2 {
+  font: italic 35px "Playfair Display";
+  color: var(--pink);
+}
+
+.footer p {
+  color: #d9bdca;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media(max-width:520px) {
+  .memory-stage {
+    min-height: 490px;
+  }
+
+  .photo.one {
+    height: 245px;
+  }
+
+  .photo.two {
+    height: 235px;
+  }
+
+  .photo.three {
+    height: 190px;
+  }
+
+  .section {
+    padding: 45px 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="wrap topbar">
+  <span>December 31, 2026</span>
+  <span>♡</span>
+  <span>A letter for you</span>
+</header>
+
+<main>
+
+<section class="wrap hero">
+  <div class="eyebrow">A little piece of this year</div>
+
+  <h1>For <em>Dian.</em></h1>
+
+  <p>
+    Some people make an entire year feel different.
+    This little page is for one of them.
+  </p>
+
+  <div class="scroll">SCROLL SLOWLY ↓</div>
+</section>
+
+<section class="wrap section reveal">
+
+  <div class="section-title">
+    01 / LITTLE MEMORIES
+  </div>
+
+  <div class="memory-stage">
+
+    <div class="photo one" onclick="openPhoto(this)">
+      <img src="images/dian-1.jpeg" alt="Dian 1">
+      <span>you, in a little moment</span>
+    </div>
+
+    <div class="photo two" onclick="openPhoto(this)">
+      <img src="images/dian-2.jpeg" alt="Dian 2">
+      <span>another reason to smile</span>
+    </div>
+
+    <div class="photo three" onclick="openPhoto(this)">
+      <img src="images/dian-3.jpeg" alt="A little memory">
+      <span>a little piece of us</span>
+    </div>
+
+  </div>
+
+  <div class="tap-note">
+    TAP A PHOTO TO SEE IT CLOSER
+  </div>
+
+</section>
+
+<section class="wrap section reveal">
+
+  <div class="section-title">
+    02 / WORDS I MEAN
+  </div>
+
+  <article class="letter-card">
+
+    <div class="letter-header">
+      <span>To my beloved</span>
+      <span>2026 — ∞</span>
+    </div>
+
+    <h2>Dear, Dian Vania.</h2>
+
+    <div class="message">
+
+      <p class="lead">Sayang,</p>
+
+      <p>
+        Aku mau berterimakasihhhh bangettt sama kamu
+        karena udah hadir di dalam hidup aku, support aku
+        tentang hal apapun itu, bersedia mengurangi beban
+        aku ketika kamu tahu bahwa sebenarnya beban ku
+        sudah sangat banyak.
+      </p>
+
+      <p>
+        Aku minta maaf kalau banyak salah yang membuat
+        kamu merasa sakit, akan aku usahakan itu tidak
+        terjadi lagi.
+      </p>
+
+      <p>
+        Gila yaa 2026 banyak banget yang terjadi buat
+        kita berdua, awal deket, awal mulai sefrekuensi,
+        lalu akhirnya kamu mau membuka hati kamu untuk
+        pria seperti diriku ini.
+        <i>I'm glad, it was you that day.</i>
+      </p>
+
+      <p>
+        I'm always suffering this whole time, aku gapernah
+        semanja ini sama pasanganku, tapi berkat kamu aku
+        bisa. Aku bisa nangis sejadi jadinya, bisa manja
+        sepuasnya, bisa jadi diriku sepenuhnya tanpa harus
+        takut kamu pergi meninggalkan aku.
+      </p>
+
+      <p>
+        Dian vania, wanita cantik imut gemes lucukkk
+        bangetttt, aku mau terus bersama kamu.. hari ini,
+        tahun depan, dan selamanya.
+      </p>
+
+      <p>Happy new year sayang ❤️</p>
+
+    </div>
+
+    <div class="signature">
+      With love, always.
+    </div>
+
+  </article>
+
+</section>
+
+<section class="wrap footer reveal">
+  <div class="eyebrow">The last page of 2026</div>
+
+  <h2>I'm glad it was you.</h2>
+
+  <p>
+    Thank you for being part of my year.<br>
+    Here's to the pages we haven't written yet.
+  </p>
+</section>
+
+</main>
+
+<!-- FULL PHOTO VIEW -->
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+
+  <button class="close" onclick="closePhoto()">×</button>
+
+  <img id="expandedPhoto" src="" alt="Expanded memory">
+
+</div>
+
+<script>
+
+// Ambil foto langsung dari elemen yang diklik.
+// Jadi sumber thumbnail dan full photo selalu sama.
+function openPhoto(element) {
+
+  const photo = element.querySelector("img");
+
+  const lightbox = document.getElementById("lightbox");
+
+  const expanded = document.getElementById("expandedPhoto");
+
+  expanded.src = photo.src;
+  expanded.alt = photo.alt;
+
+  lightbox.classList.add("open");
+
+  document.body.style.overflow = "hidden";
+}
+
+function closePhoto() {
+
+  document.getElementById("lightbox")
+    .classList.remove("open");
+
+  document.body.style.overflow = "";
+
+}
+
+// Klik foto tidak menutup lightbox.
+document.getElementById("expandedPhoto")
+  .addEventListener("click", function(event) {
+    event.stopPropagation();
+  });
+
+// Scroll animation.
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add("visible");
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// ESC untuk menutup foto.
+document.addEventListener("keydown", event => {
+
+  if (event.key === "Escape") {
+    closePhoto();
+  }
+
+});
+
+</script>
+</body>
+</html>
