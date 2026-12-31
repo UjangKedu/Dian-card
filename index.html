@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f6">
 <title>For Dian ♡ | 2027</title>
 
 <style>
@@ -11,8 +13,6 @@
 :root {
     --pink: #e879a8;
     --dark-pink: #b84d7d;
-    --light-pink: #fff0f6;
-    --cream: #fffaf7;
     --text: #653b50;
 }
 
@@ -56,23 +56,23 @@ body {
     bottom: -30px;
     color: #ed80ae;
     animation: floatHeart linear forwards;
-    text-shadow: 0 0 12px #ffb4d1;
+    text-shadow: 0 0 8px #ffb4d1;
 }
 
 @keyframes floatHeart {
-    0% { transform: translateY(0) rotate(0); opacity: 0; }
-    15% { opacity: .9; }
-    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-110vh); opacity: 0; }
 }
 
 .background-glow {
     position: fixed;
-    width: 350px;
-    height: 350px;
+    width: 300px;
+    height: 300px;
     border-radius: 50%;
     background: #ffc2dc;
-    filter: blur(120px);
-    opacity: .4;
+    filter: blur(110px);
+    opacity: .35;
     z-index: -1;
     pointer-events: none;
 }
@@ -166,11 +166,11 @@ nav {
 .scroll-hint span {
     display: block;
     margin-top: 10px;
-    animation: bounce 1.5s infinite;
+    animation: bounce 1.8s infinite;
 }
 
 @keyframes bounce {
-    50% { transform: translateY(8px); }
+    50% { transform: translateY(7px); }
 }
 
 section {
@@ -204,6 +204,7 @@ section {
 }
 
 /* PHOTO SCRAPBOOK */
+
 .photo-section {
     max-width: 1100px;
     margin: auto;
@@ -221,7 +222,7 @@ section {
     padding: 12px 12px 25px;
     box-shadow: 0 15px 40px rgba(157, 83, 117, .15);
     cursor: pointer;
-    transition: .4s ease;
+    transition: .35s ease;
 }
 
 .polaroid:nth-child(1) { transform: rotate(-5deg); }
@@ -229,7 +230,7 @@ section {
 .polaroid:nth-child(3) { transform: rotate(-3deg); }
 
 .polaroid:hover {
-    transform: rotate(0) translateY(-12px) scale(1.04);
+    transform: rotate(0) translateY(-8px);
     z-index: 2;
 }
 
@@ -251,6 +252,7 @@ section {
 }
 
 /* LETTER */
+
 .letter-section {
     max-width: 850px;
     margin: auto;
@@ -259,9 +261,9 @@ section {
 .letter {
     position: relative;
     padding: clamp(30px, 7vw, 70px);
-    background: rgba(255,255,255,.8);
+    background: rgba(255,255,255,.85);
     border: 1px solid #f2d3e0;
-    box-shadow: 0 25px 70px rgba(170, 91, 125, .1);
+    box-shadow: 0 20px 50px rgba(170, 91, 125, .09);
     border-radius: 4px;
 }
 
@@ -304,20 +306,21 @@ section {
     color: #c45d8b;
 }
 
-/* FINAL */
+/* CLOSING */
+
 .final-section {
     text-align: center;
     padding: 120px 20px 180px;
 }
 
-.final-section .big-heart {
+.big-heart {
     font-size: 50px;
     color: #e879a8;
-    animation: heartbeat 1.5s infinite;
+    animation: heartbeat 2s infinite;
 }
 
 @keyframes heartbeat {
-    50% { transform: scale(1.2); }
+    50% { transform: scale(1.12); }
 }
 
 .final-section h2 {
@@ -343,7 +346,8 @@ footer {
     letter-spacing: 2px;
 }
 
-/* MUSIC */
+/* MUSIC PLAYER */
+
 .music-player {
     position: fixed;
     bottom: 22px;
@@ -356,15 +360,16 @@ footer {
     padding: 11px 16px;
     border: 1px solid #f0b4ce;
     border-radius: 50px;
-    background: rgba(255, 246, 250, .95);
-    box-shadow: 0 8px 35px #c76d9833;
-    backdrop-filter: blur(15px);
+    background: rgba(255, 246, 250, .96);
+    box-shadow: 0 8px 25px #c76d9825;
+    backdrop-filter: blur(10px);
     white-space: nowrap;
 }
 
 .disc {
     width: 38px;
     height: 38px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: linear-gradient(135deg, #ed9fc0, #b94e7d);
     display: grid;
@@ -373,9 +378,13 @@ footer {
     font-size: 21px;
 }
 
-.disc.playing { animation: spin 3s linear infinite; }
+.disc.playing {
+    animation: spin 4s linear infinite;
+}
 
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
 
 .music-info {
     display: flex;
@@ -399,6 +408,7 @@ footer {
 }
 
 /* LIGHTBOX */
+
 .lightbox {
     display: none;
     position: fixed;
@@ -417,7 +427,7 @@ footer {
     max-height: 85vh;
     object-fit: contain;
     border: 8px solid white;
-    box-shadow: 0 0 50px #ff9bc5;
+    box-shadow: 0 0 30px #ff9bc5;
 }
 
 .close-lightbox {
@@ -429,11 +439,12 @@ footer {
     cursor: pointer;
 }
 
-/* REVEAL */
+/* SCROLL REVEAL */
+
 .reveal {
     opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .8s ease, transform .8s ease;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
 }
 
 .reveal.visible {
@@ -470,6 +481,13 @@ footer {
     .music-info { font-size: 9px; }
     #musicButton { padding: 9px 11px; }
 }
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 </style>
 </head>
 
@@ -491,7 +509,7 @@ footer {
 
     <h1>
         My beloved,
-        <span>Dian.</span>
+        <span>Dian Vania.</span>
     </h1>
 
     <p class="hero-subtitle">
@@ -594,7 +612,7 @@ footer {
     <p>
         Thank you for being part of my 2026.<br>
         May the next chapters be kind to us.<br><br>
-        <strong>Happy New Year, Dian. ♡</strong>
+        <strong>Happy New Year, My future wife. ♡</strong>
     </p>
 </section>
 
@@ -603,29 +621,35 @@ footer {
 </footer>
 
 <!-- MUSIC PLAYER -->
+
 <div class="music-player">
     <div class="disc" id="musicDisc">♫</div>
 
     <div class="music-info">
         <strong>OUR SONG ♡</strong>
-        <small>Everything — The Black Skirts</small>
+        <small>Lily of the Valley - Daniel Caesar</small>
     </div>
 
     <button id="musicButton">▶ PLAY</button>
 </div>
 
-<audio id="ourSong" loop preload="auto">
-    <source src="song/song.mpeg" type="audio/mpeg">
+<audio
+    id="ourSong"
+    src="song/song.mp3"
+    preload="none"
+    loop>
 </audio>
 
 <!-- PHOTO LIGHTBOX -->
+
 <div class="lightbox" id="lightbox" onclick="closePhoto(event)">
     <span class="close-lightbox">&times;</span>
     <img id="expandedPhoto" src="" alt="Expanded memory">
 </div>
 
 <script>
-// ===== MUSIC PLAYER =====
+
+// ===== MUSIC =====
 
 const song = document.getElementById("ourSong");
 const musicButton = document.getElementById("musicButton");
@@ -638,7 +662,8 @@ musicButton.addEventListener("click", async () => {
             musicButton.textContent = "Ⅱ PAUSE";
             musicDisc.classList.add("playing");
         } catch (error) {
-            alert("Musik gagal diputar. Cek file song/song.mpeg ya!");
+            console.error("Audio error:", error);
+            alert("Musik gagal diputar. Periksa file song/song.mp3 di GitHub.");
         }
     } else {
         song.pause();
@@ -647,9 +672,14 @@ musicButton.addEventListener("click", async () => {
     }
 });
 
-song.addEventListener("ended", () => {
+song.addEventListener("pause", () => {
     musicButton.textContent = "▶ PLAY";
     musicDisc.classList.remove("playing");
+});
+
+song.addEventListener("play", () => {
+    musicButton.textContent = "Ⅱ PAUSE";
+    musicDisc.classList.add("playing");
 });
 
 // ===== PHOTO LIGHTBOX =====
@@ -674,45 +704,55 @@ function closePhoto(event) {
     }
 }
 
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         document.getElementById("lightbox").classList.remove("open");
         document.body.style.overflow = "";
     }
 });
 
-// ===== FLOATING HEARTS =====
+// ===== LIGHTWEIGHT FLOATING HEARTS =====
 
 const heartContainer = document.getElementById("hearts");
 
 function createHeart() {
+    if (document.hidden) return;
+
     const heart = document.createElement("span");
 
     heart.className = "heart";
-    heart.textContent = ["♡", "♥", "💕", "✧", "✨"][
-        Math.floor(Math.random() * 5)
+    heart.textContent = ["♡", "♥", "💕", "✧"][
+        Math.floor(Math.random() * 4)
     ];
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (14 + Math.random() * 20) + "px";
-    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+    heart.style.fontSize = (14 + Math.random() * 12) + "px";
+    heart.style.animationDuration = "8s";
 
     heartContainer.appendChild(heart);
 
-    setTimeout(() => heart.remove(), 13000);
+    setTimeout(() => heart.remove(), 8500);
 }
 
-setInterval(createHeart, 700);
+setInterval(createHeart, 2500);
 
-// ===== FIREWORKS =====
+// ===== LIGHTWEIGHT FIREWORKS =====
 
 const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d", { alpha: true });
 
 let particles = [];
+let animationRunning = false;
+
+const colors = [
+    "#ff80b5",
+    "#ffd700",
+    "#ffffff",
+    "#ff4f91"
+];
 
 function resizeCanvas() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = window.innerWidth * ratio;
     canvas.height = window.innerHeight * ratio;
@@ -726,36 +766,30 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
-const colors = [
-    "#ff80b5",
-    "#ffd700",
-    "#ffffff",
-    "#ff4f91",
-    "#ffc4df",
-    "#dca5ff"
-];
-
 function createFirework(x, y) {
-    const amount = 65;
-
-    for (let i = 0; i < amount; i++) {
+    // Only 25 particles per explosion
+    for (let i = 0; i < 25; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4.5 + 1;
+        const speed = Math.random() * 3 + 1;
 
         particles.push({
-            x: x,
-            y: y,
+            x,
+            y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            life: 90 + Math.random() * 35,
-            maxLife: 125,
+            life: 65,
             color: colors[Math.floor(Math.random() * colors.length)],
-            size: Math.random() * 2.5 + 1
+            size: 1.5
         });
     }
 }
 
 function animateFireworks() {
+    if (document.hidden) {
+        animationRunning = false;
+        return;
+    }
+
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -763,17 +797,13 @@ function animateFireworks() {
 
         p.x += p.vx;
         p.y += p.vy;
-
         p.vx *= 0.985;
         p.vy *= 0.985;
         p.vy += 0.025;
-
         p.life--;
 
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.globalAlpha = Math.max(0, p.life / 65);
         ctx.fillStyle = p.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.color;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -785,34 +815,52 @@ function animateFireworks() {
     }
 
     ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
 
-    requestAnimationFrame(animateFireworks);
+    if (particles.length > 0) {
+        requestAnimationFrame(animateFireworks);
+    } else {
+        animationRunning = false;
+    }
 }
-
-animateFireworks();
 
 function launchFirework() {
+    if (document.hidden) return;
+
     const x = 40 + Math.random() * (window.innerWidth - 80);
-    const y = 40 + Math.random() * (window.innerHeight * 0.55);
+    const y = 40 + Math.random() * (window.innerHeight * 0.5);
 
     createFirework(x, y);
+
+    if (!animationRunning) {
+        animationRunning = true;
+        requestAnimationFrame(animateFireworks);
+    }
 }
 
+// Initial small celebration
 setTimeout(() => {
-    createFirework(window.innerWidth * 0.25, window.innerHeight * 0.3);
-    createFirework(window.innerWidth * 0.75, window.innerHeight * 0.35);
-    createFirework(window.innerWidth * 0.5, window.innerHeight * 0.2);
-}, 500);
+    launchFirework();
+}, 800);
 
-setInterval(launchFirework, 1400);
+// Fireworks only every 4.5 seconds
+setInterval(launchFirework, 4500);
+
+// Stop visual effects when tab is hidden
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        particles = [];
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        animationRunning = false;
+    }
+});
 
 // ===== SCROLL REVEAL =====
 
-const observer = new IntersectionObserver((entries) => {
+const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
         }
     });
 }, {
@@ -824,6 +872,5 @@ document.querySelectorAll(".reveal").forEach(element => {
 });
 
 </script>
-
 </body>
 </html>
